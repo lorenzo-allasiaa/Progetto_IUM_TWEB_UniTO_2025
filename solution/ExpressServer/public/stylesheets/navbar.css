@@ -1,0 +1,72 @@
+nav {
+    background: #E9FFFA;
+    border-bottom: 2px solid #C9FFFA;
+
+    &>div {
+        flex: 1;
+    }
+
+    & button:hover {
+        filter: brightness(0.9);
+    }
+}
+
+.nav-home {
+    color: var(--bs-primary);
+    text-decoration: none;
+    font-size: 1.2rem;
+    border-radius: 25px;
+    border: 2px solid var(--bs-primary);
+    padding: 0.2rem 1rem;
+    transition: all .2s ease-in-out;
+    width: min-content;
+
+    &:hover {
+        background: #D9FFFA;
+        filter: brightness(90%);
+    }
+}
+
+.input-search {
+    border: 2px solid var(--bs-primary);
+    border-radius: 5px;
+    background: white;
+
+    &:has(>*:focus) {
+        outline: 1px solid var(--bs-primary);
+    }
+
+    &>* {
+        border: none;
+        background: none;
+
+        &:focus {
+            outline: none;
+        }
+    }
+}
+
+.inp-filter {
+    padding: 0.375rem 0.75rem;
+    border-right: 1px solid var(--bs-gray);
+    border-radius: 5px;
+}
+
+.inp-searchbar {
+    padding: 0 0.375rem 0 0.375rem;
+    align-content: center;
+}
+
+.filters-buttons {
+    margin: 0 0.2rem;
+}
+
+#exact-match-btn {
+    border-radius: 100%;
+    width: 30px;
+    height: 30px;
+
+    &.selected {
+        background: #DADADA;
+    }
+}

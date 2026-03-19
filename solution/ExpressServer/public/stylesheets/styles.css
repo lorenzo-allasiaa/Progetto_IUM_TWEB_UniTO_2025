@@ -1,0 +1,138 @@
+body {
+    overscroll-behavior: none;
+}
+
+.dot-separated {
+    display: inline-flex;
+
+    &:not(.static) {
+        flex-direction: column;
+    }
+}
+
+.dot-separated.static>*:not(:last-child)::after {
+    content: "•";
+    display: inline;
+    padding: 0 0.5em;
+}
+
+.comma-separated {
+    display: inline-flex;
+}
+
+.comma-separated>*:not(:last-child)::after {
+    content: ",\00A0";
+}
+
+@media screen and (width >=576px) {
+    .dot-separated {
+        flex-direction: row !important;
+    }
+
+    .dot-separated>*:not(:last-child)::after {
+        content: "•";
+        padding: 0 0.5em;
+        display: inline;
+    }
+}
+
+a.card-hover-full:hover {
+    background: #EEE;
+}
+
+button.loading-btn.rnd {
+    aspect-ratio: 1;
+    margin: auto 0;
+    width: fit-content;
+    border-radius: 50%;
+}
+
+button.loading-btn> :first-child {
+    display: inline-block;
+}
+
+button.loading-btn> :last-child {
+    display: none;
+}
+
+button.loading-btn.loading> :first-child {
+    display: none;
+}
+
+button.loading-btn.loading> :last-child {
+    display: inline-block;
+}
+
+button.loading-btn.end {
+    display: none;
+}
+
+a.pseudo-link {
+    text-decoration: none;
+
+    &:hover {
+        text-decoration: underline;
+    }
+}
+
+a.pseudo-btn {
+    color: var(--bs-dark);
+    border: 1px solid var(--bs-gray);
+
+    &:hover {
+        background: #DDD;
+    }
+}
+
+#alert-error {
+    position: fixed;
+    bottom: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: auto;
+    border-radius: 25px;
+    transition: all 200ms ease-in-out;
+    opacity: 0;
+    visibility: hidden;
+
+    &.show {
+        opacity: 1;
+        bottom: 15px;
+        visibility: visible;
+    }
+}
+
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: #EEE;
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: rgba(0, 0, 0, 0.5);
+    border-radius: 15px;
+    border: 1px solid transparent;
+}
+
+button.show-hide {
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: all 100ms ease;
+
+    &:hover {
+        opacity: 0.7;
+        transform: translateY(2px);
+    }
+
+    &.expanded {
+        transform: rotate(180deg);
+
+        &:hover {
+            transform: rotate(180deg) translateY(-2px);
+        }
+    }
+}

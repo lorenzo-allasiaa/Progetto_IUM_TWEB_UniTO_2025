@@ -1,0 +1,375 @@
+<!--suppress HtmlUnknownTarget -->
+<main class="container my-3 mt-md-5 mb-2">
+    <div class="row mb-3">
+        <div class="col-12">
+            <h1 id="movie-name" class="text-primary m-0">{{movieName}}</h1>
+        </div>
+        {{#if (or movieReleaseYear movieCountries movieDuration)}}
+            <div class="d-sm-block col-12">
+                <div class="text-secondary dot-separated static">
+                    {{#if movieReleaseYear}}
+                        <span class="d-flex">
+                        <a class="text-secondary pseudo-link" href="/explore/movies?releaseYear={{movieReleaseYear}}
+                            ">{{movieReleaseYear}}</a>
+                    </span>
+                    {{/if}}
+                    {{#if movieCountries}}
+                        <div class="comma-separated">
+                            {{#each movieCountries}}
+                                <span class="d-flex">
+                                <a class="text-secondary pseudo-link" href="/explore/movies?country={{this}}
+                                    ">{{this}}</a>
+                            </span>
+                            {{/each}}
+                        </div>
+                    {{/if}}
+                    {{#if movieDuration}}
+                        <span>{{movieDuration}}</span>
+                    {{/if}}
+                </div>
+            </div>
+        {{/if}}
+    </div>
+    <div class="row mb-2 gx-2 gy-3 d-md-flex align-items-md-center">
+        {{#if moviePosterImageUrl}}
+            <div class="col-12 col-md-3 col-lg-2 d-flex flex-column align-items-center">
+                <img class="img-fluid p-2 p-sm-0 rounded-3" src="{{moviePosterImageUrl}}" alt="Poster">
+                <p class="text-secondary text-center fst-italic m-0">{{movieTagline}}</p>
+            </div>
+        {{/if}}
+        {{#if (or movieDescription movieRating movieGenres)}}
+            <div class="col-12
+                {{#if moviePosterImageUrl}}
+                    col-md-9 col-lg-10"
+            {{/if}}
+            >
+                <div class="container-fluid gx-0">
+                    <div class="row gy-2 gx-1">
+                        {{#if movieDescription}}
+                            <div class="col-12">
+                                <div class="card">
+                                    <div class="card-body d-flex flex-column gap-2">
+                                        <h3 class="m-0">Plot 📖</h3>
+                                        <p class="m-0">{{movieDescription}}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        {{/if}}
+                        {{#if movieRating}}
+                            <div class="col-12
+                            {{#if movieGenres}}
+                                col-sm-6
+                            {{/if}}
+                            d-flex">
+                                <div class="card flex-grow-1">
+                                    <div class="card-body d-flex flex-column gap-2">
+                                        <h3 class="m-0">Rating ⭐</h3>
+                                        <div class="d-flex w-100 justify-content-center">
+                                            <div class="fw-bold d-flex align-items-baseline">
+                                                <span class="fs-4">{{movieRating}}</span>
+                                                <span class="text-secondary">/5</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        {{/if}}
+                        {{#if movieGenres}}
+                            <div class="col-12
+                            {{#if movieRating}}
+                                col-sm-6
+                            {{/if}}
+                            d-flex">
+                                <div class="card flex-grow-1">
+                                    <div class="card-body d-flex flex-column gap-2">
+                                        <h3 class="m-0">Genres 🧭</h3>
+                                        <div class="overflow-auto d-flex gap-1 text-nowrap py-2">
+                                            {{#each movieGenres}}
+                                                <a href="/explore/movies?genre={{this}}"
+                                                class="w-auto text-center text-decoration-none rounded-3 pseudo-btn
+                                                px-2">{{this}}</a>
+                                            {{/each}}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        {{/if}}
+                    </div>
+                </div>
+            </div>
+        {{/if}}
+    </div>
+    {{#if movieActors.actors}}
+        <div class="row mb-2">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body d-flex flex-column gap-2">
+                        <h3 class="m-0">Cast 🎭</h3>
+                        <div class="d-flex overflow-auto gap-2 py-2">
+                            {{#each movieActors.actors}}
+                                <a class="actor-card" href="/person/{{this.name}}">
+                                    <h6 class="m-0">{{this.name}}</h6>
+                                    <span>{{this.role}}</span>
+                                </a>
+                            {{/each}}
+                            {{#if (gt movieActors.remainingToQuery 0)}}
+                                <button id="btn-load-more-actors"
+                                        class="btn btn-primary loading-btn rnd">
+                                    <i class="bi bi-plus-lg"></i>
+                                    <span class="spinner-border spinner-border-sm"></span>
+                                </button>
+                            {{/if}}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {{/if}}
+    {{#if (or movieCrew movieDirection movieScreenplay movieProduction movieStudios)}}
+        <div class="row mb-2 gy-2 gx-1">
+            {{#if (or movieDirection movieScreenplay movieProduction movieCrew)}}
+                <div class="col-12
+                 {{#if movieStudios}}
+                    col-md-7 col-lg-8
+                 {{/if}}
+                 d-flex">
+                    <div class="card flex-grow-1">
+                        <div class="card-body d-flex flex-column gap-2">
+                            <h3 class="m-0">Crew 📽️</h3>
+                            <div class="d-flex flex-column gap-1 ms-2">
+                                {{#if movieDirection}}
+                                    {{>crew-main-category category="Direction" data=movieDirection}}
+                                {{/if}}
+                                {{#if movieScreenplay}}
+                                    {{>crew-main-category category="Screenplay" data=movieScreenplay}}
+                                {{/if}}
+                                {{#if movieProduction}}
+                                    {{>crew-main-category category="Production" data=movieProduction}}
+                                {{/if}}
+                            </div>
+                            {{#if movieCrew}}
+                                <div class="d-flex flex-column gap-1">
+                                    <div class="d-flex gap-1 align-items-baseline">
+                                        <h5 class="m-0">All</h5>
+                                        <button id="btn-expand-crews" type="button" class="show-hide">
+                                            <i class="bi bi-chevron-down"></i>
+                                        </button>
+                                    </div>
+                                    <div id="crews-container" class="d-flex flex-column mx-2">
+                                        {{#each movieCrew}}
+                                            <a href="/person/{{this.name}}" class="pseudo-link text-nowrap text-dark">
+                                                {{this.name}} ({{this.role}})
+                                            </a>
+                                        {{/each}}
+                                    </div>
+                                </div>
+                            {{/if}}
+                        </div>
+                    </div>
+                </div>
+            {{/if}}
+            {{#if movieStudios}}
+                <div class="col-12
+                {{#if (or movieDirection movieScreenplay movieProduction movieCrew)}}
+                    col-md-5 col-lg-4
+                {{/if}}
+                d-flex">
+                    <div id="studios-card" class="card flex-grow-1">
+                        <div class="card-body d-flex flex-column gap-2">
+                            <h3 class="m-0">Studios 🎬</h3>
+                            <div class="d-flex flex-column gap-1 mx-3 mx-md-1 mx-lg-5 flex-grow-1 justify-content-center">
+                                {{#each movieStudios}}
+                                    <a class="text-truncate w-100 text-center text-decoration-none rounded-3 pseudo-btn px-2"
+                                       href="/studio/{{this}}">{{this}}</a>
+                                {{/each}}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {{/if}}
+        </div>
+    {{/if}}
+
+    {{#if (or movieThemes movieLanguages)}}
+        <div class="row mb-2 gy-2 gx-1">
+            {{#if movieThemes}}
+                <div class="col-12
+                    {{#if movieLanguages}}
+                        col-lg-6
+                    {{/if}}
+                    d-flex">
+                    <div class="card flex-grow-1">
+                        <div class="card-body d-flex flex-column gap-2">
+                            <h3 class="m-0">Themes 💭</h3>
+                            <ul class="mx-1 themes-list">
+                                {{#each movieThemes}}
+                                    <li>
+                                        {{this}}
+                                    </li>
+                                {{/each}}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            {{/if}}
+            {{#if movieLanguages}}
+                <div class="col-12
+                    {{#if movieThemes}}
+                        col-lg-6
+                    {{/if}}
+                    d-flex">
+                    <div class="card flex-grow-1">
+                        <div class="card-body d-flex flex-column gap-2">
+                            <h3 class="m-0">Languages 💭</h3>
+                            <ul class="mx-1 themes-list">
+                                {{#each movieLanguages}}
+                                    <li>
+                                        {{this.name}} ({{this.type}})
+                                    </li>
+                                {{/each}}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            {{/if}}
+        </div>
+    {{/if}}
+
+    {{#if movieReleases}}
+        <div class="row mb-2 gy-2 gx-1">
+            <div class="col-12 d-flex">
+                <div class="card flex-grow-1">
+                    <div class="card-body d-flex flex-column gap-2">
+                        <h3 class="m-0">Releases 🌍</h3>
+                        <div class="release-container">
+                            <div class="releases-grid mx-2">
+                                <div class="releases-grid-header">Country</div>
+                                <div class="releases-grid-header">Date</div>
+                                <div class="releases-grid-header">Type</div>
+                                <div class="releases-grid-header">Rating</div>
+
+                                {{#each movieReleases}}
+                                    <div class="cell text-primary fw-bold text-truncate">{{this.country}}</div>
+                                    <div class="cell text-center">{{toDate this.date}}</div>
+                                    <div class="cell text-center text-truncate">{{this.type}}</div>
+                                    <div class="cell
+                                {{#if this.rating}}
+                                    rating
+                                {{else}}
+                                    fst-italic text-secondary text-center
+                                {{/if}}
+                                "
+                                        {{#if (not this.rating)}}
+                                         style="font-size: small"
+                                        {{/if}}
+                                    >{{or this.rating "Not rated"}}</div>
+                                {{/each}}
+                            </div>
+                        </div>
+                        {{#if (ge movieReleases.length 8)}}
+                            <button type="button" id="excol-releases-btn"
+                                    class="btn btn-primary d-flex align-items-center justify-content-center gap-1 mx-4">
+                                <span>Expand</span>
+                                <i class="text-light bi bi-chevron-down"></i>
+                            </button>
+                        {{/if}}
+                    </div>
+                </div>
+            </div>
+        </div>
+    {{/if}}
+    {{#if (not (eq movieOscars undefined))}}
+        <div class="row mb-2">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body d-flex flex-column gap-3">
+                        <div>
+                            <h3 class="m-0">Oscars 🏆</h3>
+                            <p class="fw-bold m-0 ms-1 text-secondary">Ceremony {{movieOscars.ceremony}}
+                                ({{movieOscars.year}})</p>
+                        </div>
+                        <div class="mx-2 d-flex flex-column gap-2">
+                            {{#each movieOscars.oscars}}
+                                <div class="oscar-container d-flex flex-column gap-0">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span>{{this.category}}</span>
+                                        {{#if this.winner}}
+                                            <span class="badge text-bg-success text-uppercase my-auto rounded-pill">Winner</span>
+                                        {{else}}
+                                            <span class="badge text-bg-info text-uppercase my-auto rounded-pill">Candidate</span>
+                                        {{/if}}
+                                    </div>
+                                    <span class="ms-2 text-secondary">{{this.candidate}}</span>
+                                </div>
+                            {{/each}}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {{/if}}
+    {{#if movieReviews.reviews}}
+        <div class="row mb-2">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body d-flex flex-column gap-3">
+                        <h3 class="m-0">Reviews 📢</h3>
+                        <div id="reviews-container" class="d-flex flex-column gap-2">
+                            {{#each movieReviews.reviews}}
+                                <div class="review-container mx-2">
+                                    <div class="d-flex flex-column">
+                                        <h5 class="m-0">{{this.publisher_name}}</h5>
+                                        {{#if this.critic_name}}
+                                            <h6 class="m-0 ms-1 text-secondary d-flex align-items-baseline gap-1">
+                                                <span style="font-size: 0.75rem" class="fst-italic">By </span>
+                                                <span>
+                                                {{this.critic_name}}
+                                                    {{#if this.top_critic}}
+                                                        💎
+                                                    {{/if}}
+                                                </span>
+                                            </h6>
+                                        {{/if}}
+                                    </div>
+                                    <div class="mx-3 d-flex flex-column flex-md-row gap-2 align-items-center">
+                                        <div class="d-flex flex-column align-items-center justify-content-center rounded-3 review-score
+                                            {{#if (eq this.review_type "Rotten")}}
+                                                bg-danger
+                                            {{else}}
+                                                bg-success
+                                            {{/if}}
+                                        ">
+                                            <span class="fs-3">
+                                                {{#if (eq this.review_type "Rotten")}}
+                                                    👎
+                                                {{else}}
+                                                    👍
+                                                {{/if}}
+                                            </span>
+                                                <span class="text-light fw-bold">{{nullCoalesce this.review_score ""}}</span>
+                                        </div>
+                                        <div class="d-flex flex-column">
+                                            <span style="font-size: 0.75rem" class="text-secondary">
+                                                {{toDate this.review_date}}
+                                            </span>
+                                            <p class="m-0">{{nullCoalesce this.review_content ""}}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            {{/each}}
+                        </div>
+                        {{#if (gt movieReviews.remainingToQuery 0)}}
+                            <button id="btn-load-more-reviews"
+                                    class="btn btn-primary loading-btn rnd m-auto">
+                                <i class="bi bi-plus-lg"></i>
+                                <span class="spinner-border spinner-border-sm"></span>
+                            </button>
+                        {{/if}}
+                    </div>
+                </div>
+            </div>
+        </div>
+    {{/if}}
+</main>
+{{>chat}}
+<script src="/scripts/movie.js" type="module" defer></script>

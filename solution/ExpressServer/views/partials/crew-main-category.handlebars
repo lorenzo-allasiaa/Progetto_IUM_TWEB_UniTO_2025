@@ -1,0 +1,12 @@
+<div class="d-flex gap-1 align-items-baseline">
+    <h6 class="m-0">{{category}}: </h6>
+    <div class="d-flex flex-wrap comma-separated">
+        {{#each data}}
+            <span class="d-flex">
+                <a class="text-nowrap pseudo-link text-dark" href="/person/{{this}}">
+                    {{this}}
+                </a>
+            </span>
+        {{/each}}
+    </div>
+</div>

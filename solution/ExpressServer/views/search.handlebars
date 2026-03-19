@@ -1,0 +1,129 @@
+<!--suppress HtmlUnknownTarget -->
+<main class="container my-3 my-sm-5">
+    <div class="row mb-3">
+        <div class="col-12">
+            <h1>
+                {{#if (or searchMovies searchPeople searchStudios)}}
+                    Search results for
+                {{else}}
+                    No search results for
+                {{/if}}
+            "<span class="text-primary fst-italic">{{searchQuery}}</span>"
+                {{#unless (or searchMovies searchPeople searchStudios)}}
+                    have been found
+                {{/unless}}
+            </h1>
+        </div>
+    </div>
+    {{#if searchMovies}}
+        <div class="row mx-2 mb-1">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body d-flex flex-column gap-2 align-items-center">
+                        <h3 class="card-title w-100 m-0">Movies</h3>
+                        <div class="d-flex flex-column gap-1 mx-2 w-100" id="movies-list">
+                            {{#each searchMovies}}
+                                <a class="w-100 text-dark text-center text-sm-start text-decoration-none p-2 rounded-3 d-flex flex-column flex-sm-row gap-2 align-items-center card-hover-full"
+                                   href="/movie/{{this.id}}?filter={{@root.searchFilter}}&query={{@root.searchQuery}}">
+                                    <img class="img-fluid rounded-3" width="80"
+                                         src="{{or this.posterImageUrl "/images/poster-not-found.png"}}"
+                                         alt="{{this.name}} Poster">
+                                    <div class="d-flex flex-column align-items-center align-items-sm-start">
+                                        <h5 class="m-0">{{this.name}}</h5>
+                                        {{#if (or this.releaseYear this.duration)}}
+                                            <div class="d-flex dot-separated text-secondary ms-2">
+                                                {{#if this.releaseYear}}
+                                                    <span>{{this.releaseYear}}</span>
+                                                {{/if}}
+                                                {{#if this.duration}}
+                                                    <span>{{this.duration}}</span>
+                                                {{/if}}
+                                            </div>
+                                        {{/if}}
+                                    </div>
+                                </a>
+                            {{/each}}
+                        </div>
+                        {{#if (gt remainingMoviesToQuery 0)}}
+                            <button style="width: 130px" class="btn btn-primary rounded-pill loading-btn"
+                                    id="btn-load-more-movies">
+                                <span>Load more</span>
+                                <span class="spinner-border spinner-border-sm"></span>
+                            </button>
+                        {{/if}}
+                    </div>
+                </div>
+            </div>
+        </div>
+    {{/if}}
+    {{#if searchPeople}}
+        <div class="row mx-2 mb-1">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body d-flex flex-column gap-2 align-items-center">
+                        <h3 class="card-title w-100">People</h3>
+                        <div class="d-flex flex-column gap-1 mx-2 w-100" id="people-list">
+                            {{#each searchPeople}}
+                                <a class="w-100 text-dark text-decoration-none p-2 rounded-3 d-flex flex-column card-hover-full"
+                                   href="/person/{{this.name}}?filter={{@root.searchFilter}}&query={{@root.searchQuery}}">
+                                    <h5 class="m-0">{{this.name}}</h5>
+                                    <div class="d-flex dot-separated text-secondary ms-2">
+                                        <span class="d-none d-sm-inline">{{this.numMovies}}
+                                            {{#if (eq this.numMovies 1)}}
+                                                movie
+                                            {{else}}
+                                                movies
+                                            {{/if}}
+                                        </span>
+                                        <span>{{this.topRoles}}</span>
+                                    </div>
+                                </a>
+                            {{/each}}
+                        </div>
+                        {{#if (gt remainingPeopleToQuery 0)}}
+                            <button style="width: 130px" class="btn btn-primary rounded-pill loading-btn"
+                                    id="btn-load-more-people">
+                                <span>Load more</span>
+                                <span class="spinner-border spinner-border-sm"></span>
+                            </button>
+                        {{/if}}
+                    </div>
+                </div>
+            </div>
+        </div>
+    {{/if}}
+    {{#if searchStudios}}
+        <div class="row mx-2 mb-1">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body d-flex flex-column gap-2 align-items-center">
+                        <h3 class="card-title w-100">Studios</h3>
+                        <div class="d-flex flex-column gap-1 mx-2 w-100" id="studios-list">
+                            {{#each searchStudios}}
+                                <a class="w-100 text-dark text-decoration-none p-2 rounded-3 d-flex flex-column card-hover-full"
+                                   href="/studio/{{this.name}}?filter={{@root.searchFilter}}&query={{@root.searchQuery}}">
+                                    <h5 class="m-0">{{this.name}}</h5>
+                                    <span class="text-secondary ms-2">{{this.numMovies}}
+                                        {{#if (eq this.numMovies 1)}}
+                                            movie
+                                        {{else}}
+                                            movies
+                                        {{/if}}
+                                    </span>
+                                </a>
+                            {{/each}}
+                        </div>
+                        {{#if (gt remainingStudiosToQuery 0)}}
+                            <button style="width: 130px" class="btn btn-primary rounded-pill loading-btn"
+                                    id="btn-load-more-studios">
+                                <span>Load more</span>
+                                <span class="spinner-border spinner-border-sm"></span>
+                            </button>
+                        {{/if}}
+                    </div>
+                </div>
+            </div>
+        </div>
+    {{/if}}
+</main>
+<script src="/scripts/search.js" type="module" defer></script>

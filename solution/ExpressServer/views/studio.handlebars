@@ -1,0 +1,58 @@
+<div class="d-flex gap-1 gap-md-3 flex-column">
+    <div class="d-flex flex-column align-items-baseline">
+        <h1 class="text-primary m-0 mt-2 p-2">{{title}}</h1>
+    </div>
+    {{#if moviesOfTheStudio}}
+        <div class="row mx-2 mb-5 ">
+            <div class="card ">
+                <div class="card-body ">
+                    <h3 class="card-title text-center mb-5"><strong>Movies produced by {{title}}</strong></h3>
+                    <div class="row g-3 justify-content-center">
+                        {{#each moviesOfTheStudio}}
+                            <div class="col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2 ">
+                                <a class="text-dark text-decoration-none card h-100 d-flex flex-column align-items-center p-3 card-hover-full"
+                                   href="/movie/{{this.id}}">
+                                    <img class="img-fluid rounded-3 mb-2"
+                                         src="{{or this.url "/images/poster-not-found.png"}}"
+                                         alt="{{this.name}} Poster"
+                                         style="width: 100%; max-height: 250px; object-fit:contain;">
+                                    <div class="w-100 my-1">
+                                        <h5 class="card-title text-primary text-center">{{this.name}}</h5>
+                                        <hr class="my-2 bg-secondary border-0" style="height: 2px;">
+                                        {{#if (or (or this.releaseYear this.duration) this.rating) }}
+                                            <div>
+                                                <div class="d-flex dot-separated text-secondary ms-1 text-start">
+                                                    {{#if this.releaseYear}}
+                                                        <span>{{this.releaseYear}} </span>
+                                                    {{/if}}
+                                                    {{#if this.duration}}
+                                                        <span>{{this.duration}}</span>
+                                                    {{/if}}
+                                                </div>
+                                                <div class="d-flex flex-wrap text-secondary ms-1 text-start">
+                                                    {{#if this.rating}}
+                                                        <span class="w-100 w-md-auto">Rating: {{this.rating}} / 5 ⭐</span>
+                                                    {{/if}}
+                                                </div>
+                                            </div>
+                                        {{/if}}
+                                    </div>
+                                </a>
+                            </div>
+                        {{/each}}
+                        {{#if (gt remainingElements 0)}}
+                            <div class="container py-5 text-center" id="div-button-studio">
+                                <button id="btn-load-more-movies-studio" class="btn btn-primary loading-btn rnd p-3">
+                                    <i class="bi bi-plus-lg"></i>
+                                    <span class="spinner-border spinner-border-sm"></span>
+                                </button>
+                            </div>
+                        {{/if}}
+                    </div>
+                </div>
+            </div>
+        </div>
+    {{/if}}
+</div>
+{{>chat}}
+<script src="/scripts/studio.js" type="module" defer></script>

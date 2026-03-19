@@ -1,0 +1,6 @@
+/scripts/out
+.idea
+/queryexamples
+/report/*.xlsx
+**/__pycache__
+**/.vscode

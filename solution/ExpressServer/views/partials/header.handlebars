@@ -1,0 +1,39 @@
+<!--suppress HtmlUnknownTarget, JSUnresolvedReference -->
+<header>
+    <nav class="d-flex flex-column gap-2 p-2 align-items-center justify-content-center flex-lg-row justify-content-lg-between">
+        <div>
+            <a class="nav-home d-flex flex-row gap-2" href="/">
+                <i class="bi bi-house-door-fill"></i>
+                <span>Home</span>
+            </a>
+        </div>
+        <div class="d-flex justify-content-center align-items-center">
+            <form id="search-form" class="d-flex">
+                <div class="d-flex align-items-center flex-row input-search  px-2">
+                    <select class="w-auto inp-filter" name="filter" aria-label="Filter" id="search-filter">
+                        <option value="all" {{#if (eq searchFilter "all")}}selected{{/if}}>All</option>
+                        <option value="movies" {{#if (eq searchFilter "movies")}}selected{{/if}}>Movies</option>
+                        <option value="people" {{#if (eq searchFilter "people")}}selected{{/if}}>People</option>
+                        <option value="studios" {{#if (eq searchFilter "studios")}}selected{{/if}}>Studios</option>
+                    </select>
+                    <input required class="w-100 inp-searchbar" name="query" aria-label="Searchbar" id="search-input" autocomplete="off" value="{{searchQuery}}">
+                    <button aria-label="Search or clear" type="button">
+                        <i id="search-input-action-btn" class="bi bi-search text-primary"></i>
+                    </button>
+                    <button type="button" aria-label="Random" id="random-search-button">
+                        <i class="text-primary bi bi-dice-3-fill"></i>
+                    </button>
+                    <button type="button" id="exact-match-btn" aria-label="Exact Match" {{#if (eq searchMatch "exact")}}class="selected"{{/if}}>
+                        <i class="text-primary bi bi-alphabet"></i>
+                    </button>
+                    <!--
+                    <button type="button" id="search-filters-btn" aria-label="Search Filters">
+                        <i class="text-primary bi bi-filter"></i>
+                    </button>
+                    -->
+                </div>
+            </form>
+        </div>
+        <div></div>
+    </nav>
+</header>
